@@ -3,38 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cápsula del Tiempo - Nochebuena (2026 → 2027)</title>
-
+    <title>Cápsula de Nochebuena 2027</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Playfair Display (serif elegante), Inter (sans moderna) y Great Vibes (firma/detalles) -->
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for the 2027 unlock celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <!-- Configuración de paleta personalizada en Tailwind -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        midnight: '#1a0b10',
-                        'midnight-light': '#2c121a',
-                        burgundy: '#6e1423',
-                        'burgundy-dark': '#4a0d17',
-                        cream: '#fbf6ee',
-                        parchment: '#f3e7d3',
-                        gold: '#d4af37',
-                        'gold-soft': '#e8cf7a',
-                    },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'Georgia', 'serif'],
-                        hand: ['Great Vibes', 'cursive'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        night: '#0b132b',
+                        nightLight: '#1c2541',
+                        gold: {
+                            300: '#f3e5ab',
+                            400: '#e5c158',
+                            500: '#d4af37',
+                            600: '#b59224',
+                            700: '#8c6d14',
+                        },
+                        parchment: '#fdf8ee',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
                     }
                 }
             }
@@ -43,485 +55,564 @@
 
     <style>
         body {
-            background: radial-gradient(circle at top center, #3b131d 0%, #1a0b10 55%, #11060a 100%);
-            color: #fbf6ee;
+            background: radial-gradient(ellipse at top, #1c2541 0%, #0b132b 60%, #060a17 100%);
+            color: #f8fafc;
             min-height: 100vh;
             overflow-x: hidden;
         }
 
-        /* Textura sutil de estrellas/nieve dorada */
-        .snow-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background-image:
-                radial-gradient(2px 2px at 20px 30px, rgba(232, 207, 122, 0.35), transparent),
-                radial-gradient(1.5px 1.5px at 80px 120px, rgba(251, 246, 238, 0.3), transparent),
-                radial-gradient(2px 2px at 160px 60px, rgba(212, 175, 55, 0.25), transparent),
-                radial-gradient(1px 1px at 240px 180px, rgba(251, 246, 238, 0.25), transparent);
-            background-size: 280px 220px;
-            opacity: 0.7;
-            animation: drift 28s linear infinite;
-        }
-
-        @keyframes drift {
-            from { background-position: 0 0; }
-            to { background-position: 0 220px; }
-        }
-
-        /* Tarjeta translúcida elegante */
+        /* Glassmorphism Card */
         .glass-card {
-            background: rgba(44, 18, 26, 0.78);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(212, 175, 55, 0.28);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            background: rgba(20, 29, 54, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
 
-        /* Papel pergamino para el editor y lectura */
-        .letter-paper {
-            background: linear-gradient(180deg, #fffcf6 0%, #f7ede0 100%);
-            color: #2b1a1d;
-            box-shadow: inset 0 0 40px rgba(138, 102, 58, 0.12), 0 18px 40px rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(212, 175, 55, 0.45);
+        /* Elegant Parchment Editor */
+        .parchment-paper {
+            background-color: #fdf8ee;
+            background-image: 
+                linear-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+                radial-gradient(circle at 100% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 0% 100%, rgba(181, 146, 36, 0.08) 0%, transparent 40%);
+            background-size: 100% 2.1rem, 100% 100%, 100% 100%;
+            color: #2c241b;
+            box-shadow: inset 0 0 40px rgba(181, 146, 36, 0.15), 0 15px 35px rgba(0, 0, 0, 0.4);
+            border: 1px solid #e6d5b8;
         }
 
-        /* Sobre elegante con solapa superior */
-        .envelope-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 460px;
-            height: 290px;
-            margin: 0 auto;
-            perspective: 1200px;
+        .parchment-textarea {
+            background: transparent;
+            line-height: 2.1rem;
+            color: #2c241b;
+            resize: vertical;
+        }
+        .parchment-textarea:focus {
+            outline: none;
         }
 
-        .envelope-body {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(145deg, #f9efe1 0%, #ebd8bf 100%);
-            border-radius: 16px;
-            border: 2px solid #d4af37;
-            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            padding: 1.75rem;
+        /* Wax Seal Styling */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 35%, #f3e5ab 0%, #d4af37 35%, #997313 85%, #6e5109 100%);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 2px 6px rgba(255,255,255,0.6), inset 0 -4px 8px rgba(0,0,0,0.4);
         }
 
-        /* Solapa triangular superior */
-        .envelope-flap {
-            position: absolute;
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b132b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.4);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.7);
+        }
+
+        /* Snow / Stars Canvas */
+        #snowCanvas {
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            height: 56%;
-            background: linear-gradient(180deg, #f3e2c7 0%, #e4c9a2 100%);
-            clip-path: polygon(0 0, 100% 0, 50% 100%);
-            transform-origin: top center;
-            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-            z-index: 15;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.6);
-        }
-
-        .envelope-wrapper.opened .envelope-flap {
-            transform: rotateX(180deg);
-            z-index: 5;
-        }
-
-        /* Sello de lacre dorado */
-        .wax-seal {
-            position: absolute;
-            top: 46%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 84px;
-            height: 84px;
-            border-radius: 9999px;
-            background: radial-gradient(circle at 30% 30%, #f5df8c 0%, #d4af37 45%, #8f6b14 100%);
-            border: 3px solid #f7e7b0;
-            box-shadow:
-                0 10px 25px rgba(0, 0, 0, 0.45),
-                inset 0 2px 6px rgba(255, 255, 255, 0.6),
-                inset 0 -4px 10px rgba(82, 54, 5, 0.65);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 25;
-            cursor: pointer;
-            transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.5s ease;
-        }
-
-        .wax-seal.unlocked {
-            animation: sealPulse 2.2s infinite ease-in-out;
-        }
-
-        .wax-seal:hover {
-            transform: translate(-50%, -50%) scale(1.07);
-        }
-
-        .wax-seal.broken {
-            transform: translate(-50%, -50%) scale(1.6) rotate(24deg);
-            opacity: 0;
+            height: 100%;
             pointer-events: none;
+            z-index: 0;
         }
 
-        @keyframes sealPulse {
-            0%, 100% {
-                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), 0 10px 25px rgba(0, 0, 0, 0.45);
-            }
-            50% {
-                box-shadow: 0 0 0 16px rgba(212, 175, 55, 0), 0 12px 30px rgba(0, 0, 0, 0.5);
-            }
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #e5c158 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        /* Notificaciones Toast */
-        #toast-container {
-            position: fixed;
-            top: 1.25rem;
-            right: 1.25rem;
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
+        .btn-gold {
+            background: linear-gradient(135deg, #e5c158 0%, #d4af37 50%, #b59224 100%);
+            color: #0b132b;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+        }
+        .btn-gold:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.55);
+            filter: brightness(1.06);
+        }
+        .btn-gold:active:not(:disabled) {
+            transform: translateY(0px);
         }
 
-        .toast {
-            animation: slideIn 0.3s ease-out;
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
         }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(-10px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
-        .hidden { display: none !important; }
     </style>
 </head>
-<body class="font-sans antialiased">
-    <!-- Fondo animado sutil -->
-    <div class="snow-layer"></div>
+<body class="font-sans antialiased selection:bg-gold-500 selection:text-night">
 
-    <!-- Contenedor de notificaciones -->
-    <div id="toast-container"></div>
+    <!-- Background Animated Stars & Snow Canvas -->
+    <canvas id="snowCanvas"></canvas>
 
-    <!-- Encabezado principal -->
-    <header class="relative z-10 border-b border-gold/20 bg-midnight/60 backdrop-blur-md">
-        <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
-            <div class="flex items-center gap-3">
-                <div class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-burgundy/80 text-gold shadow-lg">
-                    <i data-lucide="sparkles" class="h-5 w-5"></i>
+    <!-- Main Container -->
+    <div class="relative z-10 min-h-screen flex flex-col justify-between px-4 py-6 sm:px-6 lg:px-8">
+
+        <!-- Header -->
+        <header class="w-full max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 sm:mb-8">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold-400/20 to-gold-600/10 border border-gold-500/40 flex items-center justify-center shadow-lg">
+                    <svg class="w-6 h-6 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
                 </div>
                 <div>
-                    <h1 class="font-serif text-lg font-semibold leading-tight text-cream sm:text-xl">
-                        Cápsula del Tiempo
+                    <h1 class="font-serif text-xl sm:text-2xl font-bold gold-text-gradient tracking-wide">
+                        Cápsula de Nochebuena 2027
                     </h1>
-                    <p class="text-[11px] uppercase tracking-[0.2em] text-gold-soft/80">
-                        Nochebuena · 2026 → 24 Dic 2027
+                    <p class="text-xs text-slate-400 tracking-wider uppercase">
+                        Carta a tu yo del futuro • Apertura: 24 Dic 2027, 6:00 PM
                     </p>
                 </div>
             </div>
 
-            <!-- Barra de usuario (visible cuando hay sesión activa) -->
-            <div id="user-bar" class="hidden flex items-center gap-3">
-                <div class="hidden text-right sm:block">
-                    <p id="nav-user-name" class="text-sm font-medium text-cream"></p>
-                    <p id="nav-user-handle" class="text-xs text-gold-soft/80"></p>
+            <!-- Firebase Connection Status Badge + Logout Button -->
+            <div class="flex items-center gap-3">
+                <div id="fbStatusBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-nightLight/80 border border-slate-700/80 text-xs text-slate-300 shadow-inner" title="Estado de conexión con Firebase">
+                    <span id="fbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="fbStatusText">Conectando...</span>
                 </div>
-                <button id="btn-logout" class="flex items-center gap-1.5 rounded-full border border-gold/30 bg-burgundy/40 px-3.5 py-2 text-xs font-medium text-cream transition hover:bg-burgundy hover:border-gold">
-                    <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
-                    <span>Salir</span>
+                <button id="headerLogoutBtn" class="hidden px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                    </svg>
+                    Cerrar sesión
                 </button>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <!-- Contenido principal -->
-    <main class="relative z-10 mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+        <!-- Main Content Area -->
+        <main class="w-full max-w-4xl mx-auto flex-1 flex items-center justify-center">
 
-        <!-- Pantalla de carga inicial -->
-        <section id="view-loading" class="flex flex-col items-center justify-center py-24 text-center">
-            <div class="h-12 w-12 animate-spin rounded-full border-4 border-gold/25 border-t-gold"></div>
-            <p class="mt-4 font-serif text-lg text-gold-soft">Preparando tu cápsula...</p>
-        </section>
+            <!-- Global Alert / Notification Banner -->
+            <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-        <!-- 1. VISTA: AUTENTICACIÓN -->
-        <section id="view-auth" class="hidden mx-auto max-w-md">
-            <div class="glass-card rounded-3xl p-6 sm:p-8">
-                <div class="mb-6 text-center">
-                    <span class="inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-burgundy/50 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-gold-soft">
-                        <i data-lucide="clock" class="h-3.5 w-3.5"></i> Nochebuena 2026 → 2027
-                    </span>
-                    <h2 class="mt-4 font-serif text-3xl font-semibold text-cream">
-                        Escribe a tu Yo del Futuro
-                    </h2>
-                    <p class="mt-2 text-sm text-cream/75">
-                        Redacta una carta hoy en 2026 y mantenla sellada hasta el
-                        <strong class="text-gold-soft">24 de diciembre de 2027 a las 6:00 PM</strong>.
+            <!-- 1. VIEW: AUTHENTICATION -->
+            <section id="viewAuth" class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 fade-in">
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gold-500/10 border border-gold-500/30 mb-3">
+                        <svg class="w-7 h-7 text-gold-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+                        </svg>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Guarda este momento</h2>
+                    <p class="text-sm text-slate-300 mt-1.5">
+                        Escribe hoy en 2026 una carta para tu yo del futuro y ábrela en la Nochebuena del 2027.
                     </p>
                 </div>
 
-                <!-- Pestañas Login / Registro -->
-                <div class="mb-6 grid grid-cols-2 rounded-xl bg-midnight/70 p-1 border border-gold/20">
-                    <button id="tab-login" type="button" class="rounded-lg bg-burgundy py-2 text-sm font-medium text-cream shadow transition">
-                        Iniciar sesión
+                <!-- Tabs -->
+                <div class="grid grid-cols-2 p-1 rounded-2xl bg-night/70 border border-slate-700/60 mb-6">
+                    <button id="tabRegister" type="button" class="py-2.5 px-2 text-xs sm:text-sm font-semibold rounded-xl transition-all bg-gold-500 text-night shadow-md">
+                        Crear Cuenta
                     </button>
-                    <button id="tab-register" type="button" class="rounded-lg py-2 text-sm font-medium text-cream/70 transition hover:text-cream">
-                        Crear cuenta
+                    <button id="tabLogin" type="button" class="py-2.5 px-2 text-xs sm:text-sm font-semibold rounded-xl transition-all text-slate-300 hover:text-white">
+                        Iniciar Sesión
                     </button>
                 </div>
 
-                <!-- Formulario -->
-                <form id="auth-form" class="space-y-4">
-                    <!-- Campos exclusivos de registro -->
-                    <div id="register-fields" class="hidden space-y-4">
-                        <div>
-                            <label for="input-fullname" class="mb-1.5 block text-xs font-medium text-gold-soft">Nombre completo</label>
-                            <input id="input-fullname" type="text" placeholder="Ej. Sofía Hernández"
-                                class="w-full rounded-xl border border-gold/25 bg-midnight/80 px-4 py-2.5 text-sm text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none">
-                        </div>
-                        <div>
-                            <label for="input-username" class="mb-1.5 block text-xs font-medium text-gold-soft">Nombre de usuario</label>
-                            <input id="input-username" type="text" placeholder="Ej. @sofia2027"
-                                class="w-full rounded-xl border border-gold/25 bg-midnight/80 px-4 py-2.5 text-sm text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none">
-                        </div>
+                <!-- Auth Error Message -->
+                <div id="authError" class="hidden mb-4 p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs sm:text-sm flex items-start gap-2">
+                    <svg class="w-4 h-4 mt-0.5 shrink-0 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                    </svg>
+                    <span id="authErrorText">Error</span>
+                </div>
+
+                <!-- Register Form -->
+                <form id="formRegister" class="space-y-4">
+                    <div>
+                        <label for="regName" class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Nombre completo</label>
+                        <input id="regName" type="text" required placeholder="Ej. Sofía Hernández"
+                            class="w-full px-4 py-3 rounded-xl bg-night/60 border border-slate-600/80 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400 transition text-sm">
                     </div>
 
                     <div>
-                        <label for="input-email" class="mb-1.5 block text-xs font-medium text-gold-soft">Correo electrónico</label>
-                        <input id="input-email" type="email" required placeholder="tu@correo.com"
-                            class="w-full rounded-xl border border-gold/25 bg-midnight/80 px-4 py-2.5 text-sm text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none">
+                        <label for="regUsername" class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Nombre de usuario</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">@</span>
+                            <input id="regUsername" type="text" required placeholder="sofia2026" autocomplete="username"
+                                class="w-full pl-8 pr-4 py-3 rounded-xl bg-night/60 border border-slate-600/80 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400 transition text-sm lowercase">
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1">Sin espacios ni caracteres especiales. Se convertirá a minúsculas.</p>
                     </div>
 
                     <div>
-                        <label for="input-password" class="mb-1.5 block text-xs font-medium text-gold-soft">Contraseña</label>
-                        <input id="input-password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres"
-                            class="w-full rounded-xl border border-gold/25 bg-midnight/80 px-4 py-2.5 text-sm text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none">
+                        <label for="regPassword" class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Contraseña</label>
+                        <div class="relative">
+                            <input id="regPassword" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password"
+                                class="w-full pl-4 pr-11 py-3 rounded-xl bg-night/60 border border-slate-600/80 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400 transition text-sm">
+                            <button type="button" data-toggle-pw="regPassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-gold-300 p-1">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
-                    <button id="btn-auth-submit" type="submit"
-                        class="w-full rounded-xl bg-gradient-to-r from-burgundy to-[#8f1d30] py-3 text-sm font-semibold text-cream shadow-lg border border-gold/30 transition hover:brightness-110 active:scale-[0.99]">
-                        Entrar a mi Cápsula
+                    <button id="btnRegisterSubmit" type="submit" class="w-full btn-gold font-semibold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 mt-2">
+                        <span>Crear cuenta y redactar carta</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
                     </button>
                 </form>
 
-                <!-- Separador -->
-                <div class="my-5 flex items-center gap-3">
-                    <div class="h-px flex-1 bg-gold/20"></div>
-                    <span class="text-[11px] uppercase tracking-widest text-cream/50">o continúa con</span>
-                    <div class="h-px flex-1 bg-gold/20"></div>
-                </div>
-
-                <!-- Botón Google -->
-                <button id="btn-google-signin" type="button"
-                    class="flex w-full items-center justify-center gap-2.5 rounded-xl border border-cream/20 bg-cream px-4 py-2.5 text-sm font-semibold text-midnight shadow transition hover:bg-parchment active:scale-[0.99]">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
-                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                    </svg>
-                    <span>Ingresar con Google</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- 2. VISTA: EDITOR DE CARTA -->
-        <section id="view-editor" class="hidden mx-auto max-w-2xl">
-            <div class="mb-6 text-center">
-                <p class="font-hand text-3xl text-gold-soft">Querido yo del 2027...</p>
-                <h2 class="mt-1 font-serif text-3xl font-semibold text-cream sm:text-4xl">
-                    Redacta tu carta de 2026
-                </h2>
-                <p class="mt-2 text-sm text-cream/75">
-                    Una vez que la selles, permanecerá cerrada bajo lacre dorado hasta el
-                    <strong class="text-gold-soft">24 de diciembre de 2027 a las 18:00 hrs</strong>.
-                </p>
-            </div>
-
-            <form id="letter-form" class="letter-paper rounded-3xl p-6 sm:p-10">
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-burgundy/15 pb-4 text-xs uppercase tracking-widest text-burgundy/70">
-                    <span>Escrita en: <strong>2026</strong></span>
-                    <span>Apertura: <strong>24 Dic 2027 · 6:00 PM</strong></span>
-                </div>
-
-                <div class="mb-5">
-                    <label for="letter-title" class="mb-1.5 block font-serif text-sm font-semibold text-burgundy">
-                        Título o asunto de tu carta
-                    </label>
-                    <input id="letter-title" type="text" required maxlength="100"
-                        placeholder="Ej. Mis sueños y promesas para la Nochebuena del 2027"
-                        class="w-full rounded-xl border border-burgundy/20 bg-white/80 px-4 py-3 font-serif text-base text-midnight placeholder:text-midnight/40 focus:border-burgundy focus:outline-none">
-                </div>
-
-                <div class="mb-6">
-                    <label for="letter-body" class="mb-1.5 block font-serif text-sm font-semibold text-burgundy">
-                        Tu mensaje para el futuro
-                    </label>
-                    <textarea id="letter-body" required rows="10"
-                        placeholder="¿Cómo te sientes hoy en 2026? ¿Qué logros esperas celebrar en diciembre de 2027? ¿Qué consejo te quieres recordar a ti mismo?..."
-                        class="w-full resize-y rounded-xl border border-burgundy/20 bg-white/80 p-4 font-serif text-base leading-relaxed text-midnight placeholder:text-midnight/40 focus:border-burgundy focus:outline-none"></textarea>
-                </div>
-
-                <div class="flex flex-col items-center justify-between gap-4 border-t border-burgundy/15 pt-5 sm:flex-row">
-                    <p class="text-xs text-midnight/65">
-                        <span class="font-semibold text-burgundy">Nota:</span> Después de sellarla no podrás editarla ni abrirla antes de tiempo.
-                    </p>
-                    <button id="btn-seal-letter" type="submit"
-                        class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-burgundy to-[#8f1d30] px-7 py-3 text-sm font-semibold text-cream shadow-lg border border-gold/40 transition hover:scale-[1.02] hover:brightness-110 active:scale-[0.99]">
-                        <i data-lucide="stamp" class="h-4 w-4 text-gold-soft"></i>
-                        <span>Sellar y Enviar Carta</span>
-                    </button>
-                </div>
-            </form>
-        </section>
-
-        <!-- 3. VISTA: CARTA SELLADA / CONTADOR / DESBLOQUEO -->
-        <section id="view-capsule" class="hidden mx-auto max-w-2xl text-center">
-            <div id="capsule-badge" class="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-burgundy/60 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-gold-soft">
-                <i data-lucide="lock" class="h-3.5 w-3.5"></i>
-                <span>Cápsula Sellada</span>
-            </div>
-
-            <h2 id="capsule-heading" class="mt-4 font-serif text-3xl font-semibold text-cream sm:text-4xl">
-                Tu carta está a salvo
-            </h2>
-            <p id="capsule-subtext" class="mt-2 text-sm text-cream/75">
-                Redactada en 2026 · Podrás romper el sello de lacre el 24 de diciembre de 2027 a las 18:00 hrs.
-            </p>
-
-            <!-- Contador regresivo en tiempo real -->
-            <div id="countdown-grid" class="mx-auto mt-8 grid max-w-lg grid-cols-4 gap-3 sm:gap-4">
-                <div class="glass-card rounded-2xl p-3 sm:p-4">
-                    <p id="cd-days" class="font-serif text-2xl font-bold text-gold-soft sm:text-4xl">000</p>
-                    <p class="mt-1 text-[10px] uppercase tracking-widest text-cream/65">Días</p>
-                </div>
-                <div class="glass-card rounded-2xl p-3 sm:p-4">
-                    <p id="cd-hours" class="font-serif text-2xl font-bold text-gold-soft sm:text-4xl">00</p>
-                    <p class="mt-1 text-[10px] uppercase tracking-widest text-cream/65">Horas</p>
-                </div>
-                <div class="glass-card rounded-2xl p-3 sm:p-4">
-                    <p id="cd-minutes" class="font-serif text-2xl font-bold text-gold-soft sm:text-4xl">00</p>
-                    <p class="mt-1 text-[10px] uppercase tracking-widest text-cream/65">Minutos</p>
-                </div>
-                <div class="glass-card rounded-2xl p-3 sm:p-4">
-                    <p id="cd-seconds" class="font-serif text-2xl font-bold text-gold-soft sm:text-4xl">00</p>
-                    <p class="mt-1 text-[10px] uppercase tracking-widest text-cream/65">Segundos</p>
-                </div>
-            </div>
-
-            <!-- Sobre interactivo con sello de lacre -->
-            <div class="mt-10">
-                <div id="envelope-container" class="envelope-wrapper">
-                    <div class="envelope-body">
-                        <div class="envelope-flap"></div>
-
-                        <button id="wax-seal-btn" type="button" class="wax-seal" aria-label="Abrir sello de lacre">
-                            <div class="flex flex-col items-center text-burgundy-dark">
-                                <i data-lucide="sparkles" class="h-6 w-6"></i>
-                                <span class="text-[10px] font-bold uppercase tracking-wider">2027</span>
-                            </div>
-                        </button>
-
-                        <div class="relative z-20 text-center">
-                            <p class="font-hand text-3xl text-burgundy">Para: <span id="envelope-to"></span></p>
-                            <p class="text-[11px] uppercase tracking-widest text-midnight/65">
-                                Escrita en 2026 · Abrir el 24 Dic 2027 · 18:00 hrs
-                            </p>
+                <!-- Login Form -->
+                <form id="formLogin" class="space-y-4 hidden">
+                    <div>
+                        <label for="loginUsername" class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Nombre de usuario</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm font-medium">@</span>
+                            <input id="loginUsername" type="text" required placeholder="tu_usuario" autocomplete="username"
+                                class="w-full pl-8 pr-4 py-3 rounded-xl bg-night/60 border border-slate-600/80 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400 transition text-sm lowercase">
                         </div>
                     </div>
+
+                    <div>
+                        <label for="loginPassword" class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Contraseña</label>
+                        <div class="relative">
+                            <input id="loginPassword" type="password" required placeholder="Tu contraseña" autocomplete="current-password"
+                                class="w-full pl-4 pr-11 py-3 rounded-xl bg-night/60 border border-slate-600/80 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400 transition text-sm">
+                            <button type="button" data-toggle-pw="loginPassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-gold-300 p-1">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="btnLoginSubmit" type="submit" class="w-full btn-gold font-semibold py-3.5 px-6 rounded-xl text-sm flex items-center justify-center gap-2 mt-2">
+                        <span>Abrir mi cápsula</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <!-- 2. VIEW: WRITE LETTER (2026) -->
+            <section id="viewWrite" class="w-full hidden fade-in">
+                <div class="glass-card rounded-3xl p-5 sm:p-8 lg:p-10">
+                    <!-- Greeting -->
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 pb-5 border-b border-gold-500/20">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 text-xs font-medium mb-2">
+                                ✨ Edición 2026 • Redacción de Carta
+                            </span>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+                                Hola, <span id="writeUserName" class="gold-text-gradient">Amigo</span>
+                            </h2>
+                            <p class="text-sm text-slate-300 mt-1">
+                                Tómate un respiro y escríbele con sinceridad a tu versión de diciembre de 2027.
+                            </p>
+                        </div>
+                        <div class="text-left sm:text-right text-xs text-slate-400">
+                            <div>Se abrirá el:</div>
+                            <div class="text-gold-300 font-semibold">24 Dic 2027 • 6:00 PM</div>
+                        </div>
+                    </div>
+
+                    <!-- Optional Fields -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label for="letterTitle" class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Título de la carta (opcional)</label>
+                            <input id="letterTitle" type="text" placeholder="Ej. Para mi yo valiente..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-night/60 border border-slate-600/70 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 text-sm">
+                        </div>
+                        <div>
+                            <label for="letterSong" class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Mi canción favorita de 2026</label>
+                            <input id="letterSong" type="text" placeholder="Ej. Artista - Canción"
+                                class="w-full px-4 py-2.5 rounded-xl bg-night/60 border border-slate-600/70 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 text-sm">
+                        </div>
+                        <div>
+                            <label for="letterWish" class="block text-xs font-medium text-gold-300 uppercase tracking-wider mb-1.5">Un deseo o meta para 2027</label>
+                            <input id="letterWish" type="text" placeholder="Ej. Graduarme, viajar, tener paz..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-night/60 border border-slate-600/70 text-white placeholder-slate-400 focus:outline-none focus:border-gold-400 text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Parchment Letter Editor -->
+                    <div class="parchment-paper rounded-2xl p-5 sm:p-8 relative">
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-serif italic text-amber-900/70 mb-3 border-b border-amber-900/15 pb-2">
+                            <span id="parchmentDate">Nochebuena 2026</span>
+                            <span>Querido/a yo del futuro,</span>
+                        </div>
+                        <textarea id="letterBody" rows="10" placeholder="¿Cómo te sientes hoy? ¿Qué ha sido lo más bonito o difícil de este 2026? ¿Qué esperas haber logrado cuando leas esto en la Nochebuena del 2027?"
+                            class="w-full parchment-textarea font-serif text-base sm:text-lg placeholder-amber-900/40 min-h-[260px]"></textarea>
+                        
+                        <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-amber-900/15 text-xs text-amber-900/70">
+                            <div class="font-serif italic">Con cariño, tu yo de 2026.</div>
+                            <div class="flex items-center gap-3 font-sans font-medium">
+                                <span id="wordCount">0 palabras</span>
+                                <span>•</span>
+                                <span id="charCount">0 caracteres</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-xs text-slate-400 text-center sm:text-left">
+                            <span class="text-gold-400 font-semibold">Importante:</span> Una vez sellada, la carta no podrá editarse ni leerse hasta el 24 de diciembre de 2027 a las 6:00 PM.
+                        </p>
+                        <button id="btnOpenSealModal" type="button" class="w-full sm:w-auto btn-gold font-bold py-3.5 px-8 rounded-xl text-sm flex items-center justify-center gap-2 shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                            </svg>
+                            <span>Sellar y Enviar Cápsula (2026)</span>
+                        </button>
+                    </div>
                 </div>
+            </section>
 
-                <p id="envelope-hint" class="mt-5 text-xs text-gold-soft/80">
-                    El sello de lacre permanecerá cerrado hasta la hora indicada.
-                </p>
+            <!-- 3. VIEW: SEALED CAPSULE (COUNTDOWN) -->
+            <section id="viewSealed" class="w-full max-w-2xl hidden fade-in">
+                <div class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+                    <!-- Subtle decorative top glow -->
+                    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
-                <button id="btn-open-letter" type="button"
-                    class="hidden mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold to-[#b8921f] px-8 py-3 text-sm font-bold text-midnight shadow-xl transition hover:scale-105 active:scale-95">
-                    <i data-lucide="mail-open" class="h-4 w-4"></i>
-                    <span>Romper sello y leer mi carta</span>
-                </button>
-            </div>
-        </section>
+                    <!-- Floating Sealed Envelope Graphic -->
+                    <div class="relative inline-block mb-6 animate-float">
+                        <div class="w-48 h-32 sm:w-56 sm:h-36 mx-auto rounded-2xl bg-gradient-to-br from-[#e8dcc4] via-[#f5ebd6] to-[#d5c3a1] border border-gold-400/60 shadow-2xl relative flex items-center justify-center overflow-hidden">
+                            <!-- Envelope Flap Lines -->
+                            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 220 140" preserveAspectRatio="none">
+                                <path d="M0,0 L110,75 L220,0" fill="none" stroke="rgba(140, 109, 20, 0.35)" stroke-width="2"/>
+                                <path d="M0,140 L85,68 M220,140 L135,68" fill="none" stroke="rgba(140, 109, 20, 0.2)" stroke-width="1.5"/>
+                            </svg>
+                            <!-- Golden Wax Seal -->
+                            <div class="relative z-10 w-14 h-14 sm:w-16 sm:h-16 rounded-full wax-seal flex items-center justify-center border-2 border-gold-300/60">
+                                <svg class="w-7 h-7 text-night/90 animate-pulse-slow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
 
-        <!-- 4. VISTA: LECTURA DE CARTA ABIERTA -->
-        <section id="view-read" class="hidden mx-auto max-w-2xl">
-            <div class="mb-6 text-center">
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-3.5 py-1 text-xs font-medium uppercase tracking-widest text-gold-soft">
-                    <i data-lucide="mail-open" class="h-3.5 w-3.5"></i> ¡Feliz Nochebuena 2027!
-                </span>
-                <h2 class="mt-3 font-serif text-3xl font-semibold text-cream">
-                    Tu carta desde el 2026
-                </h2>
-            </div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-medium mb-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Cápsula sellada y protegida
+                    </div>
 
-            <article class="letter-paper rounded-3xl p-7 sm:p-12">
-                <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-burgundy/15 pb-4 text-xs uppercase tracking-widest text-burgundy/70">
-                    <span>De: <strong id="read-author"></strong></span>
-                    <span id="read-date"></span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+                        Tu carta está a salvo, <span id="sealedUserName" class="gold-text-gradient">Amigo</span>
+                    </h2>
+                    <p class="text-sm text-slate-300 max-w-md mx-auto mb-6">
+                        El contenido permanecerá bloqueado hasta la Nochebuena del <strong class="text-gold-300">24 de diciembre de 2027 a las 6:00 PM</strong>.
+                    </p>
+
+                    <!-- Real-Time Countdown -->
+                    <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto mb-8">
+                        <div class="bg-night/70 border border-gold-500/25 rounded-2xl p-3 sm:p-4 shadow-inner">
+                            <div id="cdDays" class="font-serif text-2xl sm:text-4xl font-bold gold-text-gradient tabular-nums">000</div>
+                            <div class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest mt-1">Días</div>
+                        </div>
+                        <div class="bg-night/70 border border-gold-500/25 rounded-2xl p-3 sm:p-4 shadow-inner">
+                            <div id="cdHours" class="font-serif text-2xl sm:text-4xl font-bold gold-text-gradient tabular-nums">00</div>
+                            <div class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest mt-1">Horas</div>
+                        </div>
+                        <div class="bg-night/70 border border-gold-500/25 rounded-2xl p-3 sm:p-4 shadow-inner">
+                            <div id="cdMinutes" class="font-serif text-2xl sm:text-4xl font-bold gold-text-gradient tabular-nums">00</div>
+                            <div class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest mt-1">Minutos</div>
+                        </div>
+                        <div class="bg-night/70 border border-gold-500/25 rounded-2xl p-3 sm:p-4 shadow-inner">
+                            <div id="cdSeconds" class="font-serif text-2xl sm:text-4xl font-bold gold-text-gradient tabular-nums">00</div>
+                            <div class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest mt-1">Segundos</div>
+                        </div>
+                    </div>
+
+                    <!-- Capsule Metadata -->
+                    <div class="bg-night/40 border border-slate-700/60 rounded-2xl p-4 text-xs sm:text-sm text-slate-300 flex flex-col sm:flex-row items-center justify-between gap-2 max-w-lg mx-auto mb-6">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                            </svg>
+                            <span>Enviada: <strong id="sealedDateText" class="text-white">Diciembre 2026</strong></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                            </svg>
+                            <span id="sealedUsernameText" class="text-gold-300">@usuario</span>
+                        </div>
+                    </div>
+
+                    <button id="btnSealedLogout" type="button" class="text-xs text-slate-400 hover:text-gold-300 underline underline-offset-4 transition">
+                        Cerrar sesión y volver más tarde
+                    </button>
                 </div>
+            </section>
 
-                <h3 id="read-title" class="mb-5 font-serif text-2xl font-bold text-burgundy sm:text-3xl"></h3>
+            <!-- 4. VIEW: OPEN LETTER (AFTER DEC 24, 2027 18:00:00) -->
+            <section id="viewOpen" class="w-full max-w-3xl hidden fade-in">
+                <div class="glass-card rounded-3xl p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+                    <div class="text-center mb-6">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs font-semibold uppercase tracking-widest mb-3">
+                            🎄 ¡Feliz Nochebuena 2027! • Cápsula Abierta
+                        </span>
+                        <h2 id="openLetterTitle" class="font-serif text-3xl sm:text-4xl font-bold gold-text-gradient">
+                            Carta de tu yo del pasado
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-2">
+                            Escrita por <strong id="openAuthorName" class="text-white"></strong> el <span id="openSentDate" class="text-gold-300"></span>
+                        </p>
+                    </div>
 
-                <div id="read-body" class="whitespace-pre-wrap font-serif text-base leading-8 text-midnight sm:text-lg"></div>
+                    <!-- Extra Memories Badges -->
+                    <div id="openExtrasGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div id="openSongCard" class="hidden bg-night/60 border border-gold-500/25 rounded-2xl p-4 flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-gold-500/15 flex items-center justify-center shrink-0 text-gold-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gold-300 font-medium">Mi canción de 2026</div>
+                                <div id="openSongText" class="text-sm text-white font-medium mt-0.5"></div>
+                            </div>
+                        </div>
 
-                <div class="mt-10 border-t border-burgundy/15 pt-6 text-right">
-                    <p class="font-hand text-3xl text-burgundy">Con cariño, tu yo del 2026</p>
+                        <div id="openWishCard" class="hidden bg-night/60 border border-gold-500/25 rounded-2xl p-4 flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-gold-500/15 flex items-center justify-center shrink-0 text-gold-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-gold-300 font-medium">Deseo / Meta para 2027</div>
+                                <div id="openWishText" class="text-sm text-white font-medium mt-0.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Opened Letter Parchment -->
+                    <div class="parchment-paper rounded-2xl p-6 sm:p-10 shadow-2xl">
+                        <div class="font-serif italic text-amber-900/70 text-sm mb-4">Querido/a yo de 2027,</div>
+                        <div id="openLetterBody" class="font-serif text-base sm:text-lg leading-relaxed whitespace-pre-wrap text-[#2c241b]"></div>
+                        <div class="mt-8 pt-4 border-t border-amber-900/15 flex items-center justify-between text-xs sm:text-sm font-serif italic text-amber-900/80">
+                            <span>Con todo mi cariño desde 2026.</span>
+                            <span id="openSignature" class="font-semibold"></span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-center">
+                        <button id="btnCelebrateAgain" type="button" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-gold-500/30 text-gold-300 text-xs sm:text-sm font-medium transition flex items-center gap-2">
+                            <span>✨ Celebrar de nuevo</span>
+                        </button>
+                    </div>
                 </div>
-            </article>
+            </section>
 
-            <div class="mt-6 text-center">
-                <button id="btn-back-to-envelope" type="button"
-                    class="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-midnight-light/80 px-6 py-2.5 text-xs font-medium text-gold-soft transition hover:border-gold hover:text-cream">
-                    <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
-                    <span>Volver al sobre</span>
-                </button>
-            </div>
-        </section>
-    </main>
+        </main>
 
-    <!-- Pie de página + Interruptor de Modo Prueba -->
-    <footer class="relative z-10 mt-12 border-t border-gold/15 py-6 text-center text-xs text-cream/55">
-        <p>Cápsula del Tiempo - Nochebuena (2026 → 2027)</p>
-    </footer>
-
-    <!-- Interruptor flotante discreto de Modo Prueba (esquina inferior derecha) -->
-    <div class="fixed bottom-4 right-4 z-50">
-        <label class="flex cursor-pointer items-center gap-2.5 rounded-full border border-gold/35 bg-midnight/90 px-4 py-2 text-[11px] font-medium text-gold-soft shadow-2xl backdrop-blur-md transition hover:border-gold">
-            <input id="toggle-simulate" type="checkbox" class="h-3.5 w-3.5 accent-gold">
-            <span>Modo Prueba: Simular 24 Dic 2027 (18:00)</span>
-        </label>
+        <!-- Footer -->
+        <footer class="w-full max-w-4xl mx-auto mt-8 pt-4 border-t border-white/5 text-center text-[11px] sm:text-xs text-slate-500">
+            <p>Cápsula de Nochebuena 2027 • Proyecto Firebase: <span class="text-slate-400 font-mono">capsula-nochebuena</span></p>
+        </footer>
     </div>
 
-    <!-- Lógica de aplicación con Firebase (Auth + Firestore) -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import {
-            getAuth,
-            onAuthStateChanged,
-            createUserWithEmailAndPassword,
-            signInWithEmailAndPassword,
-            signInWithPopup,
-            GoogleAuthProvider,
-            updateProfile,
-            signOut
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import {
-            getFirestore,
-            doc,
-            getDoc,
-            setDoc
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <!-- Confirmation Modal for Sealing the Letter -->
+    <div id="sealModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-md w-full border border-gold-500/40 shadow-2xl fade-in">
+            <div class="w-14 h-14 mx-auto rounded-full wax-seal flex items-center justify-center mb-4">
+                <svg class="w-7 h-7 text-night" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0-10.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.75c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.75h-.152c-3.196 0-6.1-1.249-8.25-3.286zm0 13.036h.008v.008H12v-.008z" />
+                </svg>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white text-center mb-2">
+                ¿Sellar tu cápsula definitivamente?
+            </h3>
+            <p class="text-sm text-slate-300 text-center leading-relaxed mb-6">
+                Una vez sellada y enviada en 2026, <strong class="text-gold-300">no podrás editarla ni abrirla</strong> hasta el <strong class="text-white">24 de diciembre de 2027 a las 6:00 PM</strong>.
+            </p>
+            <div class="flex flex-col-reverse sm:flex-row gap-3">
+                <button id="btnCancelSeal" type="button" class="flex-1 py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-sm font-medium transition">
+                    Seguir editando
+                </button>
+                <button id="btnConfirmSeal" type="button" class="flex-1 btn-gold py-3 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2">
+                    <span>Sí, sellar carta</span>
+                </button>
+            </div>
+        </div>
+    </div>
 
-        // ============================================================
-        // CONFIGURACIÓN DE FIREBASE
-        // En el entorno colaborativo usa __firebase_config automáticamente.
-        // Si lo usas en tu propio proyecto, reemplaza los valores de respaldo.
-        // ============================================================
+    <!-- Animated Snow & Stars Canvas Script -->
+    <script>
+        (function initCanvas() {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const count = Math.min(80, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2 + 0.6,
+                    speedY: Math.random() * 0.45 + 0.15,
+                    speedX: (Math.random() - 0.5) * 0.25,
+                    alpha: Math.random() * 0.6 + 0.2,
+                    isGold: Math.random() < 0.22
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.isGold
+                        ? `rgba(229, 193, 88, ${p.alpha})`
+                        : `rgba(248, 250, 252, ${p.alpha * 0.8})`;
+                    ctx.fill();
+
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    if (p.y > canvas.height + 5) {
+                        p.y = -5;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    if (p.x > canvas.width + 5) p.x = -5;
+                    if (p.x < -5) p.x = canvas.width + 5;
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+    </script>
+
+    <!-- Application Logic with Firebase v10.12.2 Modular SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+        import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // EXACT Firebase Configuration
         const firebaseConfig = {
             apiKey: "AIzaSyAylUTF9QXLbxmYZZOkr6lBatfl3ONwdd4",
             authDomain: "capsula-nochebuena.firebaseapp.com",
@@ -532,340 +623,490 @@
             measurementId: "G-7GEZ841R1Y"
         };
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const googleProvider = new GoogleAuthProvider();
+        // Unlock Target Date: December 24, 2027 at 6:00:00 PM local time
+        const UNLOCK_DATE = new Date(2027, 11, 24, 18, 0, 0, 0);
+        const LOCAL_STORAGE_KEY = 'capsula_nochebuena_users_v1';
+        const SESSION_KEY = 'capsula_nochebuena_session';
 
-        // Fecha objetivo de apertura: 24 de diciembre de 2027 a las 18:00:00 (hora local)
-        const TARGET_DATE = new Date('2027-12-24T18:00:00');
-
-        // Estado en memoria
-        let authMode = 'login'; // 'login' | 'register'
+        let app, analytics, db;
+        let useFirestore = false;
         let currentUser = null;
-        let currentProfile = null;
-        let currentLetter = null;
-        let simulateUnlocked = false;
-        let countdownTimer = null;
+        let countdownInterval = null;
 
-        // Referencias a vistas
-        const views = {
-            loading: document.getElementById('view-loading'),
-            auth: document.getElementById('view-auth'),
-            editor: document.getElementById('view-editor'),
-            capsule: document.getElementById('view-capsule'),
-            read: document.getElementById('view-read')
-        };
+        // UI Helper: Firebase Status Badge
+        function setFbStatus(status, text) {
+            const dot = document.getElementById('fbStatusDot');
+            const label = document.getElementById('fbStatusText');
+            label.textContent = text;
+            dot.className = 'w-2 h-2 rounded-full ';
+            if (status === 'online') {
+                dot.className += 'bg-emerald-400 shadow-[0_0_8px_#34d399]';
+            } else if (status === 'fallback') {
+                dot.className += 'bg-amber-400';
+            } else {
+                dot.className += 'bg-red-400';
+            }
+        }
 
-        const showView = (name) => {
-            Object.entries(views).forEach(([key, el]) => {
-                if (el) el.classList.toggle('hidden', key !== name);
-            });
-            lucide.createIcons();
-        };
+        // Initialize Firebase
+        try {
+            app = initializeApp(firebaseConfig);
+            try {
+                analytics = getAnalytics(app);
+            } catch (e) {
+                console.warn('Analytics no disponible en este entorno:', e.message);
+            }
+            db = getFirestore(app);
+            useFirestore = true;
+            setFbStatus('online', 'Firebase: capsula-nochebuena');
+        } catch (err) {
+            console.error('Error inicializando Firebase:', err);
+            useFirestore = false;
+            setFbStatus('fallback', 'Modo local activo');
+        }
 
-        const showToast = (message, type = 'gold') => {
-            const container = document.getElementById('toast-container');
+        // Toast Notification Helper (no alert() used)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
-            const colorClass = type === 'error'
-                ? 'border-red-400/50 bg-[#4a1218] text-red-100'
-                : 'border-gold/50 bg-midnight-light text-cream';
+            const styles = type === 'error'
+                ? 'bg-red-950/95 border-red-500/50 text-red-100'
+                : type === 'warning'
+                    ? 'bg-amber-950/95 border-amber-500/50 text-amber-100'
+                    : 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100';
 
-            toast.className = `toast max-w-xs rounded-xl border px-4 py-3 text-xs font-medium shadow-2xl backdrop-blur-md ${colorClass}`;
-            toast.textContent = message;
+            toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 fade-in ${styles}`;
+            toast.innerHTML = `<span>${type === 'error' ? '⚠️' : type === 'warning' ? 'ℹ️' : '✨'}</span><span>${message}</span>`;
             container.appendChild(toast);
 
             setTimeout(() => {
                 toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.35s ease';
-                setTimeout(() => toast.remove(), 350);
-            }, 3500);
-        };
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
 
-        const isUnlocked = () => simulateUnlocked || Date.now() >= TARGET_DATE.getTime();
+        // SHA-256 Password Hashing (simple & secure client-side hashing)
+        async function hashPassword(password) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(password + '_nochebuena_2027');
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
 
-        // Actualizar UI del estado del sobre y contador
-        const updateCapsuleUI = () => {
-            const unlocked = isUnlocked();
-            const badge = document.getElementById('capsule-badge');
-            const heading = document.getElementById('capsule-heading');
-            const subtext = document.getElementById('capsule-subtext');
-            const sealBtn = document.getElementById('wax-seal-btn');
-            const openBtn = document.getElementById('btn-open-letter');
-            const hint = document.getElementById('envelope-hint');
-            const cdGrid = document.getElementById('countdown-grid');
+        // Sanitize username
+        function sanitizeUsername(raw) {
+            return raw.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+        }
 
-            if (unlocked) {
-                badge.innerHTML = '<i data-lucide="unlock" class="h-3.5 w-3.5"></i> ¡Es momento de abrirla!';
-                heading.textContent = 'Tu cápsula de 2026 se ha desbloqueado';
-                subtext.textContent = 'Ya es 24 de diciembre de 2027 (o posterior). Haz clic en el sello dorado para romperlo y leer tu carta.';
-                sealBtn.classList.add('unlocked');
-                openBtn.classList.remove('hidden');
-                hint.textContent = 'Toca el sello de lacre dorado o el botón de abajo.';
-                cdGrid.classList.add('opacity-60');
-                document.getElementById('cd-days').textContent = '000';
-                document.getElementById('cd-hours').textContent = '00';
-                document.getElementById('cd-minutes').textContent = '00';
-                document.getElementById('cd-seconds').textContent = '00';
-            } else {
-                badge.innerHTML = '<i data-lucide="lock" class="h-3.5 w-3.5"></i> Cápsula Sellada';
-                heading.textContent = 'Tu carta está a salvo';
-                subtext.textContent = 'Redactada en 2026 · Podrás romper el sello de lacre el 24 de diciembre de 2027 a las 18:00 hrs.';
-                sealBtn.classList.remove('unlocked', 'broken');
-                document.getElementById('envelope-container').classList.remove('opened');
-                openBtn.classList.add('hidden');
-                hint.textContent = 'El sello de lacre permanecerá cerrado hasta la hora indicada.';
-                cdGrid.classList.remove('opacity-60');
-            }
-            lucide.createIcons();
-        };
-
-        const startCountdown = () => {
-            if (countdownTimer) clearInterval(countdownTimer);
-
-            const tick = () => {
-                if (isUnlocked()) {
-                    updateCapsuleUI();
-                    return;
-                }
-                const diff = TARGET_DATE.getTime() - Date.now();
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const minutes = Math.floor((diff / (1000 * 60)) % 60);
-                const seconds = Math.floor((diff / 1000) % 60);
-
-                document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
-                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
-                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
-            };
-
-            tick();
-            countdownTimer = setInterval(tick, 1000);
-        };
-
-        // Cargar perfil y carta desde Firestore
-        const loadUserData = async (user) => {
+        // LocalStorage Helpers (fallback if Firestore rules aren't configured yet)
+        function getLocalUsers() {
             try {
-                const profileRef = doc(db, 'users', user.uid);
-                const profileSnap = await getDoc(profileRef);
-                currentProfile = profileSnap.exists() ? profileSnap.data() : {
-                    name: user.displayName || 'Viajero del Tiempo',
-                    username: '@' + (user.email ? user.email.split('@')[0] : 'usuario'),
-                    email: user.email || ''
-                };
-
-                document.getElementById('nav-user-name').textContent = currentProfile.name || currentProfile.fullName || 'Viajero del Tiempo';
-                document.getElementById('nav-user-handle').textContent = currentProfile.username;
-                document.getElementById('envelope-to').textContent = currentProfile.name || currentProfile.fullName || 'Viajero del Tiempo';
-                document.getElementById('user-bar').classList.remove('hidden');
-
-                const letterRef = doc(db, 'users', user.uid, 'letters', 'nochebuena_2026_2027');
-                const letterSnap = await getDoc(letterRef);
-
-                if (letterSnap.exists()) {
-                    currentLetter = letterSnap.data();
-                    showView('capsule');
-                    updateCapsuleUI();
-                    startCountdown();
-                } else {
-                    currentLetter = null;
-                    showView('editor');
-                }
-            } catch (err) {
-                console.error(err);
-                showToast('No se pudieron cargar tus datos de Firebase. Revisa tus reglas de Firestore.', 'error');
-                showView('editor');
+                return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '{}');
+            } catch {
+                return {};
             }
-        };
+        }
+        function saveLocalUser(username, data) {
+            const users = getLocalUsers();
+            users[username] = data;
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(users));
+        }
 
-        // Escuchar estado de autenticación
-        onAuthStateChanged(auth, async (user) => {
+        // Data Layer: Fetch User (Firestore with graceful localStorage fallback)
+        async function fetchCapsuleUser(username) {
+            if (useFirestore) {
+                try {
+                    const ref = doc(db, 'capsulas', username);
+                    const snap = await getDoc(ref);
+                    if (snap.exists()) {
+                        return snap.data();
+                    }
+                    // Also check localStorage in case user was saved locally during offline/rules fallback
+                    const localUsers = getLocalUsers();
+                    return localUsers[username] || null;
+                } catch (err) {
+                    console.warn('Firestore lectura falló (usando fallback local):', err.message);
+                    setFbStatus('fallback', 'Guardado local (sin reglas DB)');
+                    const localUsers = getLocalUsers();
+                    return localUsers[username] || null;
+                }
+            } else {
+                const localUsers = getLocalUsers();
+                return localUsers[username] || null;
+            }
+        }
+
+        // Data Layer: Create User
+        async function createCapsuleUser(username, userData) {
+            saveLocalUser(username, userData);
+            if (useFirestore) {
+                try {
+                    const ref = doc(db, 'capsulas', username);
+                    await setDoc(ref, userData);
+                    setFbStatus('online', 'Firebase: capsula-nochebuena');
+                } catch (err) {
+                    console.warn('Firestore escritura falló (guardado en localStorage):', err.message);
+                    setFbStatus('fallback', 'Guardado local (sin reglas DB)');
+                    showToast('Cuenta guardada en este navegador (revisa las reglas de Firestore para sincronizar en la nube).', 'warning');
+                }
+            }
+        }
+
+        // Data Layer: Save Sealed Letter
+        async function saveSealedLetter(username, letterPayload) {
+            const updatedUser = { ...currentUser, ...letterPayload, hasLetter: true };
+            saveLocalUser(username, updatedUser);
+
+            if (useFirestore) {
+                try {
+                    const ref = doc(db, 'capsulas', username);
+                    await setDoc(ref, updatedUser, { merge: true });
+                    setFbStatus('online', 'Firebase: capsula-nochebuena');
+                } catch (err) {
+                    console.warn('Firestore actualización falló (guardado en localStorage):', err.message);
+                    setFbStatus('fallback', 'Guardado local (sin reglas DB)');
+                    showToast('Carta sellada en modo local (configura reglas de Firestore para respaldo en la nube).', 'warning');
+                }
+            }
+            currentUser = updatedUser;
+        }
+
+        // View Routing
+        function showView(viewId) {
+            ['viewAuth', 'viewWrite', 'viewSealed', 'viewOpen'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+
+            const logoutBtn = document.getElementById('headerLogoutBtn');
+            if (viewId === 'viewAuth') {
+                logoutBtn.classList.add('hidden');
+            } else {
+                logoutBtn.classList.remove('hidden');
+            }
+
+            if (viewId !== 'viewSealed' && countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+        }
+
+        function formatSpanishDate(isoString) {
+            try {
+                const date = new Date(isoString);
+                return date.toLocaleDateString('es-MX', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            } catch {
+                return isoString || '2026';
+            }
+        }
+
+        function fireGoldenConfetti() {
+            if (typeof confetti !== 'function') return;
+            const colors = ['#d4af37', '#f3e5ab', '#e5c158', '#ffffff'];
+            confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 }, colors });
+            setTimeout(() => {
+                confetti({ particleCount: 60, angle: 60, spread: 60, origin: { x: 0 }, colors });
+                confetti({ particleCount: 60, angle: 120, spread: 60, origin: { x: 1 }, colors });
+            }, 350);
+        }
+
+        function renderUserState(user) {
             currentUser = user;
-            if (user) {
-                await loadUserData(user);
-            } else {
-                if (countdownTimer) clearInterval(countdownTimer);
-                document.getElementById('user-bar').classList.add('hidden');
-                showView('auth');
-            }
-        });
+            sessionStorage.setItem(SESSION_KEY, user.username);
 
-        // Cambiar entre pestañas Iniciar Sesión / Crear Cuenta
-        const tabLogin = document.getElementById('tab-login');
-        const tabRegister = document.getElementById('tab-register');
-        const registerFields = document.getElementById('register-fields');
-        const authSubmitBtn = document.getElementById('btn-auth-submit');
-
-        const setAuthMode = (mode) => {
-            authMode = mode;
-            const isReg = mode === 'register';
-            registerFields.classList.toggle('hidden', !isReg);
-            document.getElementById('input-fullname').required = isReg;
-            document.getElementById('input-username').required = isReg;
-
-            tabLogin.className = isReg
-                ? 'rounded-lg py-2 text-sm font-medium text-cream/70 transition hover:text-cream'
-                : 'rounded-lg bg-burgundy py-2 text-sm font-medium text-cream shadow transition';
-            tabRegister.className = isReg
-                ? 'rounded-lg bg-burgundy py-2 text-sm font-medium text-cream shadow transition'
-                : 'rounded-lg py-2 text-sm font-medium text-cream/70 transition hover:text-cream';
-            authSubmitBtn.textContent = isReg ? 'Crear cuenta y continuar' : 'Entrar a mi Cápsula';
-        };
-
-        tabLogin.addEventListener('click', () => setAuthMode('login'));
-        tabRegister.addEventListener('click', () => setAuthMode('register'));
-
-        // Enviar formulario de autenticación
-        document.getElementById('auth-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('input-email').value.trim();
-            const password = document.getElementById('input-password').value;
-
-            authSubmitBtn.disabled = true;
-            try {
-                if (authMode === 'register') {
-                    const fullName = document.getElementById('input-fullname').value.trim();
-                    let username = document.getElementById('input-username').value.trim();
-                    if (!username.startsWith('@')) username = '@' + username;
-
-                    const cred = await createUserWithEmailAndPassword(auth, email, password);
-                    await updateProfile(cred.user, { displayName: fullName });
-
-                    const profileRef = doc(db, 'users', cred.user.uid);
-                    await setDoc(profileRef, {
-                        name: fullName,
-                        username,
-                        email,
-                        createdAt: new Date().toISOString()
-                    });
-                    showToast('¡Cuenta creada! Ahora redacta tu carta de 2026.');
-                } else {
-                    await signInWithEmailAndPassword(auth, email, password);
-                    showToast('¡Bienvenido de nuevo a tu cápsula!');
-                }
-            } catch (err) {
-                console.error(err);
-                showToast('Error: ' + (err.message || 'Verifica tus datos.'), 'error');
-            } finally {
-                authSubmitBtn.disabled = false;
-            }
-        });
-
-        // Iniciar sesión con Google
-        document.getElementById('btn-google-signin').addEventListener('click', async () => {
-            try {
-                const cred = await signInWithPopup(auth, googleProvider);
-                const profileRef = doc(db, 'users', cred.user.uid);
-                const snap = await getDoc(profileRef);
-                if (!snap.exists()) {
-                    await setDoc(profileRef, {
-                        name: cred.user.displayName || 'Viajero del Tiempo',
-                        username: '@' + (cred.user.email ? cred.user.email.split('@')[0] : 'google'),
-                        email: cred.user.email || '',
-                        createdAt: new Date().toISOString()
-                    });
-                }
-                showToast('Sesión iniciada con Google.');
-            } catch (err) {
-                console.error(err);
-                showToast('No se pudo iniciar con Google. Revisa que esté habilitado en Firebase.', 'error');
-            }
-        });
-
-        // Cerrar sesión
-        document.getElementById('btn-logout').addEventListener('click', async () => {
-            await signOut(auth);
-            showToast('Sesión cerrada correctamente.');
-        });
-
-        // Guardar y sellar carta en Firestore
-        document.getElementById('letter-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!currentUser) return;
-
-            const title = document.getElementById('letter-title').value.trim();
-            const body = document.getElementById('letter-body').value.trim();
-            const btn = document.getElementById('btn-seal-letter');
-
-            btn.disabled = true;
-            try {
-                const letterData = {
-                    title,
-                    letterContent: body,
-                    body,
-                    authorName: currentProfile?.name || currentProfile?.fullName || currentUser.displayName || 'Yo',
-                    writtenYear: 2026,
-                    sealedAt: new Date().toISOString(),
-                    createdAt: new Date().toISOString(),
-                    unlockDate: "2027-12-24T18:00:00"
-                };
-
-                const letterRef = doc(db, 'users', currentUser.uid, 'letters', 'nochebuena_2026_2027');
-                await setDoc(letterRef, letterData);
-                currentLetter = letterData;
-
-                showToast('¡Tu carta de 2026 ha sido sellada hasta Nochebuena de 2027!');
-                showView('capsule');
-                updateCapsuleUI();
-                startCountdown();
-            } catch (err) {
-                console.error(err);
-                showToast('No se pudo guardar tu carta en Firestore.', 'error');
-            } finally {
-                btn.disabled = false;
-            }
-        });
-
-        // Abrir el sobre y romper el sello
-        const openEnvelope = () => {
-            if (!isUnlocked()) {
-                showToast('Tu carta aún está sellada hasta el 24 de diciembre de 2027 a las 6:00 PM.');
+            if (!user.hasLetter) {
+                // Show Write View
+                document.getElementById('writeUserName').textContent = user.name || user.username;
+                const todayStr = new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+                document.getElementById('parchmentDate').textContent = todayStr;
+                showView('viewWrite');
                 return;
             }
-            if (!currentLetter) return;
 
-            const sealBtn = document.getElementById('wax-seal-btn');
-            const envelope = document.getElementById('envelope-container');
+            // Check if current time >= Dec 24, 2027 18:00:00
+            const now = new Date();
+            if (now >= UNLOCK_DATE) {
+                // OPEN VIEW
+                document.getElementById('openLetterTitle').textContent = user.letterTitle || 'Carta de tu yo del pasado';
+                document.getElementById('openAuthorName').textContent = user.name || user.username;
+                document.getElementById('openSentDate').textContent = formatSpanishDate(user.sentAt);
+                document.getElementById('openLetterBody').textContent = user.letterBody || '';
+                document.getElementById('openSignature').textContent = `— ${user.name || user.username}`;
 
-            sealBtn.classList.add('broken');
-            envelope.classList.add('opened');
+                const songCard = document.getElementById('openSongCard');
+                if (user.letterSong) {
+                    document.getElementById('openSongText').textContent = user.letterSong;
+                    songCard.classList.remove('hidden');
+                } else {
+                    songCard.classList.add('hidden');
+                }
 
-            setTimeout(() => {
-                document.getElementById('read-author').textContent = currentLetter.authorName;
-                const writtenDate = new Date(currentLetter.sealedAt || currentLetter.createdAt);
-                document.getElementById('read-date').textContent =
-                    'Escrita el ' + writtenDate.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
-                document.getElementById('read-title').textContent = currentLetter.title;
-                document.getElementById('read-body').textContent = currentLetter.letterContent || currentLetter.body;
-                showView('read');
-            }, 950);
-        };
+                const wishCard = document.getElementById('openWishCard');
+                if (user.letterWish) {
+                    document.getElementById('openWishText').textContent = user.letterWish;
+                    wishCard.classList.remove('hidden');
+                } else {
+                    wishCard.classList.add('hidden');
+                }
 
-        document.getElementById('wax-seal-btn').addEventListener('click', openEnvelope);
-        document.getElementById('btn-open-letter').addEventListener('click', openEnvelope);
-
-        // Volver al sobre desde la lectura
-        document.getElementById('btn-back-to-envelope').addEventListener('click', () => {
-            document.getElementById('wax-seal-btn').classList.remove('broken');
-            document.getElementById('envelope-container').classList.remove('opened');
-            showView('capsule');
-            updateCapsuleUI();
-        });
-
-        // Interruptor de Modo Prueba (simular 24 Dic 2027 18:00 hrs)
-        document.getElementById('toggle-simulate').addEventListener('change', (e) => {
-            simulateUnlocked = e.target.checked;
-            if (!views.capsule.classList.contains('hidden')) {
-                updateCapsuleUI();
+                showView('viewOpen');
+                fireGoldenConfetti();
+            } else {
+                // SEALED COUNTDOWN VIEW
+                document.getElementById('sealedUserName').textContent = user.name || user.username;
+                document.getElementById('sealedDateText').textContent = formatSpanishDate(user.sentAt);
+                document.getElementById('sealedUsernameText').textContent = `@${user.username}`;
+                showView('viewSealed');
+                startCountdown();
             }
-            showToast(simulateUnlocked
-                ? 'Modo Prueba activado: simulando 24 Dic 2027 · 18:00 hrs.'
-                : 'Modo Prueba desactivado: regresaste a la fecha real.');
+        }
+
+        function startCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            function update() {
+                const now = new Date().getTime();
+                const distance = UNLOCK_DATE.getTime() - now;
+
+                if (distance <= 0) {
+                    clearInterval(countdownInterval);
+                    if (currentUser) renderUserState(currentUser);
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('cdDays').textContent = String(days).padStart(3, '0');
+                document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            update();
+            countdownInterval = setInterval(update, 1000);
+        }
+
+        // Auth Error helper
+        function showAuthError(msg) {
+            const box = document.getElementById('authError');
+            document.getElementById('authErrorText').textContent = msg;
+            box.classList.remove('hidden');
+        }
+        function clearAuthError() {
+            document.getElementById('authError').classList.add('hidden');
+        }
+
+        // Tab Switching
+        const tabRegister = document.getElementById('tabRegister');
+        const tabLogin = document.getElementById('tabLogin');
+        const formRegister = document.getElementById('formRegister');
+        const formLogin = document.getElementById('formLogin');
+
+        tabRegister.addEventListener('click', () => {
+            clearAuthError();
+            tabRegister.className = 'py-2.5 px-2 text-xs sm:text-sm font-semibold rounded-xl transition-all bg-gold-500 text-night shadow-md';
+            tabLogin.className = 'py-2.5 px-2 text-xs sm:text-sm font-semibold rounded-xl transition-all text-slate-300 hover:text-white';
+            formRegister.classList.remove('hidden');
+            formLogin.classList.add('hidden');
         });
 
-        // Inicializar iconos
-        lucide.createIcons();
+        tabLogin.addEventListener('click', () => {
+            clearAuthError();
+            tabLogin.className = 'py-2.5 px-2 text-xs sm:text-sm font-semibold rounded-xl transition-all bg-gold-500 text-night shadow-md';
+            tabRegister.className = 'py-2.5 px-2 text-xs sm:text-sm font-semibold rounded-xl transition-all text-slate-300 hover:text-white';
+            formLogin.classList.remove('hidden');
+            formRegister.classList.add('hidden');
+        });
+
+        // Password Show/Hide Toggles
+        document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = document.getElementById(btn.dataset.togglePw);
+                input.type = input.type === 'password' ? 'text' : 'password';
+            });
+        });
+
+        // Auto-sanitize username inputs on typing
+        ['regUsername', 'loginUsername'].forEach(id => {
+            document.getElementById(id).addEventListener('input', (e) => {
+                e.target.value = e.target.value.toLowerCase().replace(/\s+/g, '');
+            });
+        });
+
+        // Register Submit
+        formRegister.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearAuthError();
+
+            const name = document.getElementById('regName').value.trim();
+            const username = sanitizeUsername(document.getElementById('regUsername').value);
+            const password = document.getElementById('regPassword').value;
+
+            if (!name) return showAuthError('Por favor ingresa tu nombre completo.');
+            if (username.length < 3) return showAuthError('El nombre de usuario debe tener al menos 3 caracteres.');
+            if (password.length < 6) return showAuthError('La contraseña debe tener al menos 6 caracteres.');
+
+            const btn = document.getElementById('btnRegisterSubmit');
+            btn.disabled = true;
+            btn.innerHTML = '<span>Creando cuenta...</span>';
+
+            try {
+                const existing = await fetchCapsuleUser(username);
+                if (existing) {
+                    showAuthError(`El usuario "@${username}" ya existe. Por favor inicia sesión o elige otro.`);
+                    return;
+                }
+
+                const passwordHash = await hashPassword(password);
+                const newUser = {
+                    name,
+                    username,
+                    passwordHash,
+                    createdAt: new Date().toISOString(),
+                    hasLetter: false
+                };
+
+                await createCapsuleUser(username, newUser);
+                showToast(`¡Bienvenido/a, ${name}! Ya puedes escribir tu carta.`);
+                renderUserState(newUser);
+            } catch (err) {
+                showAuthError('Ocurrió un error al crear la cuenta. Intenta de nuevo.');
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Crear cuenta y redactar carta</span>';
+            }
+        });
+
+        // Login Submit
+        formLogin.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearAuthError();
+
+            const username = sanitizeUsername(document.getElementById('loginUsername').value);
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) return showAuthError('Ingresa tu usuario y contraseña.');
+
+            const btn = document.getElementById('btnLoginSubmit');
+            btn.disabled = true;
+            btn.innerHTML = '<span>Verificando...</span>';
+
+            try {
+                const user = await fetchCapsuleUser(username);
+                if (!user) {
+                    showAuthError(`No encontramos ninguna cápsula con el usuario "@${username}".`);
+                    return;
+                }
+
+                const passwordHash = await hashPassword(password);
+                if (user.passwordHash !== passwordHash) {
+                    showAuthError('Contraseña incorrecta. Intenta nuevamente.');
+                    return;
+                }
+
+                showToast(`¡Hola de nuevo, ${user.name}!`);
+                renderUserState(user);
+            } catch (err) {
+                showAuthError('Error al iniciar sesión. Intenta nuevamente.');
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Abrir mi cápsula</span>';
+            }
+        });
+
+        // Logout Handlers
+        function logout() {
+            currentUser = null;
+            sessionStorage.removeItem(SESSION_KEY);
+            formLogin.reset();
+            formRegister.reset();
+            clearAuthError();
+            showView('viewAuth');
+        }
+        document.getElementById('headerLogoutBtn').addEventListener('click', logout);
+        document.getElementById('btnSealedLogout').addEventListener('click', logout);
+
+        // Word & Character Counter
+        const letterBody = document.getElementById('letterBody');
+        letterBody.addEventListener('input', () => {
+            const text = letterBody.value;
+            const chars = text.length;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            document.getElementById('wordCount').textContent = `${words} ${words === 1 ? 'palabra' : 'palabras'}`;
+            document.getElementById('charCount').textContent = `${chars} ${chars === 1 ? 'carácter' : 'caracteres'}`;
+        });
+
+        // Seal Confirmation Modal
+        const sealModal = document.getElementById('sealModal');
+        document.getElementById('btnOpenSealModal').addEventListener('click', () => {
+            const body = letterBody.value.trim();
+            if (body.length < 15) {
+                showToast('Escribe al menos unas líneas para tu yo del futuro antes de sellar la carta.', 'error');
+                letterBody.focus();
+                return;
+            }
+            sealModal.classList.remove('hidden');
+            sealModal.classList.add('flex');
+        });
+
+        document.getElementById('btnCancelSeal').addEventListener('click', () => {
+            sealModal.classList.add('hidden');
+            sealModal.classList.remove('flex');
+        });
+
+        document.getElementById('btnConfirmSeal').addEventListener('click', async () => {
+            const btn = document.getElementById('btnConfirmSeal');
+            btn.disabled = true;
+            btn.innerHTML = '<span>Sellando...</span>';
+
+            try {
+                const payload = {
+                    letterTitle: document.getElementById('letterTitle').value.trim(),
+                    letterSong: document.getElementById('letterSong').value.trim(),
+                    letterWish: document.getElementById('letterWish').value.trim(),
+                    letterBody: letterBody.value.trim(),
+                    sentAt: new Date().toISOString(),
+                    unlockAt: UNLOCK_DATE.toISOString()
+                };
+
+                await saveSealedLetter(currentUser.username, payload);
+                sealModal.classList.add('hidden');
+                sealModal.classList.remove('flex');
+                showToast('¡Tu cápsula de Nochebuena ha sido sellada con éxito!');
+                renderUserState(currentUser);
+            } catch (err) {
+                showToast('No se pudo sellar la carta. Intenta de nuevo.', 'error');
+                console.error(err);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Sí, sellar carta</span>';
+            }
+        });
+
+        // Celebrate Again Button
+        document.getElementById('btnCelebrateAgain').addEventListener('click', fireGoldenConfetti);
+
+        // Restore Session on Reload
+        (async function restoreSession() {
+            const savedUsername = sessionStorage.getItem(SESSION_KEY);
+            if (savedUsername) {
+                const user = await fetchCapsuleUser(savedUsername);
+                if (user) renderUserState(user);
+            }
+        })();
     </script>
 </body>
 </html>

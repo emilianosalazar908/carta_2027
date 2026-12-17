@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cápsula del Tiempo - Nochebuena (2026 → 2027)</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display (serif elegante), Inter (sans moderna) y Great Vibes (firma/detalles) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuración de paleta personalizada en Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#1a0b10',
+                        'midnight-light': '#2c121a',
+                        burgundy: '#6e1423',
+                        'burgundy-dark': '#4a0d17',
+                        cream: '#fbf6ee',
+                        parchment: '#f3e7d3',
+                        gold: '#d4af37',
+                        'gold-soft': '#e8cf7a',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        hand: ['Great Vibes', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top center, #3b131d 0%, #1a0b10 55%, #11060a 100%);
+            color: #fbf6ee;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Textura sutil de estrellas/nieve dorada */
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, rgba(232, 207, 122, 0.35), transparent),
+                radial-gradient(1.5px 1.5px at 80px 120px, rgba(251, 246, 238, 0.3), transparent),
+                radial-gradient(2px 2px at 160px 60px, rgba(212, 175, 55, 0.25), transparent),
+                radial-gradient(1px 1px at 240px 180px, rgba(251, 246, 238, 0.25), transparent);
+            background-size: 280px 220px;
+            opacity: 0.7;
+            animation: drift 28s linear infinite;
+        }
+
+        @keyframes drift {
+            from { background-position: 0 0; }
+            to { background-position: 0 220px; }
+        }
+
+        /* Tarjeta translúcida elegante */
+        .glass-card {
+            background: rgba(44, 18, 26, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Papel pergamino para el editor y lectura */
+        .letter-paper {
+            background: linear-gradient(180deg, #fffcf6 0%, #f7ede0 100%);
+            color: #2b1a1d;
+            box-shadow: inset 0 0 40px rgba(138, 102, 58, 0.12), 0 18px 40px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+        }
+
+        /* Sobre elegante con solapa superior */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            height: 290px;
+            margin: 0 auto;
+            perspective: 1200px;
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #f9efe1 0%, #ebd8bf 100%);
+            border-radius: 16px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 1.75rem;
+        }
+
+        /* Solapa triangular superior */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 56%;
+            background: linear-gradient(180deg, #f3e2c7 0%, #e4c9a2 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 15;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.6);
+        }
+
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        /* Sello de lacre dorado */
+        .wax-seal {
+            position: absolute;
+            top: 46%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 84px;
+            height: 84px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #f5df8c 0%, #d4af37 45%, #8f6b14 100%);
+            border: 3px solid #f7e7b0;
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.45),
+                inset 0 2px 6px rgba(255, 255, 255, 0.6),
+                inset 0 -4px 10px rgba(82, 54, 5, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 25;
+            cursor: pointer;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, opacity 0.5s ease;
+        }
+
+        .wax-seal.unlocked {
+            animation: sealPulse 2.2s infinite ease-in-out;
+        }
+
+        .wax-seal:hover {
+            transform: translate(-50%, -50%) scale(1.07);
+        }
+
+        .wax-seal.broken {
+            transform: translate(-50%, -50%) scale(1.6) rotate(24deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), 0 10px 25px rgba(0, 0, 0, 0.45);
+            }
+            50% {
+                box-shadow: 0 0 0 16px rgba(212, 175, 55, 0), 0 12px 30px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        /* Notificaciones Toast */
+        #toast-container {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.25rem;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .toast {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+    <!-- Fondo animado sutil -->
+    <div class="snow-layer"></div>
+
+    <!-- Contenedor de notificaciones -->
+    <div id="toast-container"></div>
+
+    <!-- Encabezado principal -->
+    <header class="relative z-10 border-b border-gold/20 bg-midnight/60 backdrop-blur-md">
+        <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-burgundy/80 text-gold shadow-lg">
+                    <i data-lucide="sparkles" class="h-5 w-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg font-semibold leading-tight text-cream sm:text-xl">
+                        Cápsula del Tiempo
+                    </h1>
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-gold-soft/80">
+                        Nochebuena · 2026 → 24 Dic 2027
+                    </p>
+                </div>
+            </div>
+
+            <!-- Barra de usuario (visible cuando hay sesión activa) -->
+            <div id="user-bar" class="hidden flex items-center gap-3">
+                <div class="hidden text-right sm:block">
+                    <p id="nav-user-name" class="text-sm font-medium text-cream"></p>
+                    <p id="nav-user-handle" class="text-xs text-gold-soft/80"></p>
+                </div>
+                <button id="btn-logout" class="flex items-center gap-1.5 rounded-full border border-gold/30 bg-burgundy/40 px-3.5 py-2 text-xs font-medium text-cream transition hover:bg-burgundy hover:border-gold">
+                    <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+                    <span>Salir</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="relative z-10 mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+
+        <!-- Pantalla de carga inicial -->
+        <section id="view-loading" class="flex flex-col items-center justify-center py-24 text-center">
+            <div class="h-12 w-12 animate-spin rounded-full border-4 border-gold/25 border-t-gold"></div>
+            <p class="mt-4 font-serif text-lg text-gold-soft">Preparando tu cápsula...</p>
+        </section>
+
+        <!-- 1. VISTA: AUTENTICACIÓN -->
+        <section id="view-auth" class="hidden mx-auto max-w-md">
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="mb-6 text-center">
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-burgundy/50 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-gold-soft">
+                        <i data-lucide="clock" class="h-3.5 w-3.5"></i> Nochebuena 2026 → 2027
+                    </span>
+                    <h2 class="mt-4 font-serif text-3xl font-semibold text-cream">
+                        Escribe a tu Yo del Futuro
+                    </h2>
+                    <p class="mt-2 text-sm text-cream/75">
+                        Redacta una carta hoy en 2026 y mantenla sellada hasta el
+                        <strong class="text-gold-soft">24 de diciembre de 2027 a las 6:00 PM</strong>.
+                    </p>
+                </div>
+
+                <!-- Pestañas Login / Registro -->
+                <div class="mb-6 grid grid-cols-2 rounded-xl bg-midnight/70 p-1 border border-gold/20">
+                    <button id="tab-login" type="button" class="rounded-lg bg-burgundy py-2 text-sm font-medium text-cream shadow transition">
+                        Iniciar sesión
+                    </button>
+                    <button id="tab-register" type="button" class="rounded-lg py-2 text-sm font-medium text-cream/70 transition hover:text-cream">
+                        Crear cuenta
+                    </button>
+                </div>
+
+                <!-- Formulario -->
+                <form id="auth-form" class="space-y-4">
+                    <!-- Campos exclusivos de registro -->
+                    <div id="register-fields" class="hidden space-y-4">
+                        <div>
+                            <label for="input-fullname" class="mb-1.5 block text-xs font-medium text-gold-soft">Nombre completo</label>
+                            <input id="input-fullname" type="text" placeholder="Ej. Sofía Hernández"
+                                class="w-full rounded-xl border border-gold/25 bg-midnight/80 px-4 py-2.5 text-sm text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="input-username" class="mb-1.5 block text-xs font-medium text-gold-soft">Nombre de usuario</label>
+                            <input id="input-username" type="text" placeholder="Ej. @sofia2027"
+                                class="w-full rounded-xl border border-gold/25 bg-midnight/80 px-4 py-2.5 text-sm text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="input-email" class="mb-1.5 block text-xs font-medium text-gold-soft">Correo electrónico</label>
+                        <input id="input-email" type="email" required placeholder="tu@correo.com"
+                            class="w-full rounded-xl border border-gold/25 bg-midnight/80 px-4 py-2.5 text-sm text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label for="input-password" class="mb-1.5 block text-xs font-medium text-gold-soft">Contraseña</label>
+                        <input id="input-password" type="password" required minlength="6" placeholder="Mínimo 6 caracteres"
+                            class="w-full rounded-xl border border-gold/25 bg-midnight/80 px-4 py-2.5 text-sm text-cream placeholder:text-cream/35 focus:border-gold focus:outline-none">
+                    </div>
+
+                    <button id="btn-auth-submit" type="submit"
+                        class="w-full rounded-xl bg-gradient-to-r from-burgundy to-[#8f1d30] py-3 text-sm font-semibold text-cream shadow-lg border border-gold/30 transition hover:brightness-110 active:scale-[0.99]">
+                        Entrar a mi Cápsula
+                    </button>
+                </form>
+
+                <!-- Separador -->
+                <div class="my-5 flex items-center gap-3">
+                    <div class="h-px flex-1 bg-gold/20"></div>
+                    <span class="text-[11px] uppercase tracking-widest text-cream/50">o continúa con</span>
+                    <div class="h-px flex-1 bg-gold/20"></div>
+                </div>
+
+                <!-- Botón Google -->
+                <button id="btn-google-signin" type="button"
+                    class="flex w-full items-center justify-center gap-2.5 rounded-xl border border-cream/20 bg-cream px-4 py-2.5 text-sm font-semibold text-midnight shadow transition hover:bg-parchment active:scale-[0.99]">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    <span>Ingresar con Google</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. VISTA: EDITOR DE CARTA -->
+        <section id="view-editor" class="hidden mx-auto max-w-2xl">
+            <div class="mb-6 text-center">
+                <p class="font-hand text-3xl text-gold-soft">Querido yo del 2027...</p>
+                <h2 class="mt-1 font-serif text-3xl font-semibold text-cream sm:text-4xl">
+                    Redacta tu carta de 2026
+                </h2>
+                <p class="mt-2 text-sm text-cream/75">
+                    Una vez que la selles, permanecerá cerrada bajo lacre dorado hasta el
+                    <strong class="text-gold-soft">24 de diciembre de 2027 a las 18:00 hrs</strong>.
+                </p>
+            </div>
+
+            <form id="letter-form" class="letter-paper rounded-3xl p-6 sm:p-10">
+                <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-burgundy/15 pb-4 text-xs uppercase tracking-widest text-burgundy/70">
+                    <span>Escrita en: <strong>2026</strong></span>
+                    <span>Apertura: <strong>24 Dic 2027 · 6:00 PM</strong></span>
+                </div>
+
+                <div class="mb-5">
+                    <label for="letter-title" class="mb-1.5 block font-serif text-sm font-semibold text-burgundy">
+                        Título o asunto de tu carta
+                    </label>
+                    <input id="letter-title" type="text" required maxlength="100"
+                        placeholder="Ej. Mis sueños y promesas para la Nochebuena del 2027"
+                        class="w-full rounded-xl border border-burgundy/20 bg-white/80 px-4 py-3 font-serif text-base text-midnight placeholder:text-midnight/40 focus:border-burgundy focus:outline-none">
+                </div>
+
+                <div class="mb-6">
+                    <label for="letter-body" class="mb-1.5 block font-serif text-sm font-semibold text-burgundy">
+                        Tu mensaje para el futuro
+                    </label>
+                    <textarea id="letter-body" required rows="10"
+                        placeholder="¿Cómo te sientes hoy en 2026? ¿Qué logros esperas celebrar en diciembre de 2027? ¿Qué consejo te quieres recordar a ti mismo?..."
+                        class="w-full resize-y rounded-xl border border-burgundy/20 bg-white/80 p-4 font-serif text-base leading-relaxed text-midnight placeholder:text-midnight/40 focus:border-burgundy focus:outline-none"></textarea>
+                </div>
+
+                <div class="flex flex-col items-center justify-between gap-4 border-t border-burgundy/15 pt-5 sm:flex-row">
+                    <p class="text-xs text-midnight/65">
+                        <span class="font-semibold text-burgundy">Nota:</span> Después de sellarla no podrás editarla ni abrirla antes de tiempo.
+                    </p>
+                    <button id="btn-seal-letter" type="submit"
+                        class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-burgundy to-[#8f1d30] px-7 py-3 text-sm font-semibold text-cream shadow-lg border border-gold/40 transition hover:scale-[1.02] hover:brightness-110 active:scale-[0.99]">
+                        <i data-lucide="stamp" class="h-4 w-4 text-gold-soft"></i>
+                        <span>Sellar y Enviar Carta</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 3. VISTA: CARTA SELLADA / CONTADOR / DESBLOQUEO -->
+        <section id="view-capsule" class="hidden mx-auto max-w-2xl text-center">
+            <div id="capsule-badge" class="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-burgundy/60 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-gold-soft">
+                <i data-lucide="lock" class="h-3.5 w-3.5"></i>
+                <span>Cápsula Sellada</span>
+            </div>
+
+            <h2 id="capsule-heading" class="mt-4 font-serif text-3xl font-semibold text-cream sm:text-4xl">
+                Tu carta está a salvo
+            </h2>
+            <p id="capsule-subtext" class="mt-2 text-sm text-cream/75">
+                Redactada en 2026 · Podrás romper el sello de lacre el 24 de diciembre de 2027 a las 18:00 hrs.
+            </p>
+
+            <!-- Contador regresivo en tiempo real -->
+            <div id="countdown-grid" class="mx-auto mt-8 grid max-w-lg grid-cols-4 gap-3 sm:gap-4">
+                <div class="glass-card rounded-2xl p-3 sm:p-4">
+                    <p id="cd-days" class="font-serif text-2xl font-bold text-gold-soft sm:text-4xl">000</p>
+                    <p class="mt-1 text-[10px] uppercase tracking-widest text-cream/65">Días</p>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-4">
+                    <p id="cd-hours" class="font-serif text-2xl font-bold text-gold-soft sm:text-4xl">00</p>
+                    <p class="mt-1 text-[10px] uppercase tracking-widest text-cream/65">Horas</p>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-4">
+                    <p id="cd-minutes" class="font-serif text-2xl font-bold text-gold-soft sm:text-4xl">00</p>
+                    <p class="mt-1 text-[10px] uppercase tracking-widest text-cream/65">Minutos</p>
+                </div>
+                <div class="glass-card rounded-2xl p-3 sm:p-4">
+                    <p id="cd-seconds" class="font-serif text-2xl font-bold text-gold-soft sm:text-4xl">00</p>
+                    <p class="mt-1 text-[10px] uppercase tracking-widest text-cream/65">Segundos</p>
+                </div>
+            </div>
+
+            <!-- Sobre interactivo con sello de lacre -->
+            <div class="mt-10">
+                <div id="envelope-container" class="envelope-wrapper">
+                    <div class="envelope-body">
+                        <div class="envelope-flap"></div>
+
+                        <button id="wax-seal-btn" type="button" class="wax-seal" aria-label="Abrir sello de lacre">
+                            <div class="flex flex-col items-center text-burgundy-dark">
+                                <i data-lucide="sparkles" class="h-6 w-6"></i>
+                                <span class="text-[10px] font-bold uppercase tracking-wider">2027</span>
+                            </div>
+                        </button>
+
+                        <div class="relative z-20 text-center">
+                            <p class="font-hand text-3xl text-burgundy">Para: <span id="envelope-to"></span></p>
+                            <p class="text-[11px] uppercase tracking-widest text-midnight/65">
+                                Escrita en 2026 · Abrir el 24 Dic 2027 · 18:00 hrs
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="envelope-hint" class="mt-5 text-xs text-gold-soft/80">
+                    El sello de lacre permanecerá cerrado hasta la hora indicada.
+                </p>
+
+                <button id="btn-open-letter" type="button"
+                    class="hidden mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold to-[#b8921f] px-8 py-3 text-sm font-bold text-midnight shadow-xl transition hover:scale-105 active:scale-95">
+                    <i data-lucide="mail-open" class="h-4 w-4"></i>
+                    <span>Romper sello y leer mi carta</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. VISTA: LECTURA DE CARTA ABIERTA -->
+        <section id="view-read" class="hidden mx-auto max-w-2xl">
+            <div class="mb-6 text-center">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-3.5 py-1 text-xs font-medium uppercase tracking-widest text-gold-soft">
+                    <i data-lucide="mail-open" class="h-3.5 w-3.5"></i> ¡Feliz Nochebuena 2027!
+                </span>
+                <h2 class="mt-3 font-serif text-3xl font-semibold text-cream">
+                    Tu carta desde el 2026
+                </h2>
+            </div>
+
+            <article class="letter-paper rounded-3xl p-7 sm:p-12">
+                <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-burgundy/15 pb-4 text-xs uppercase tracking-widest text-burgundy/70">
+                    <span>De: <strong id="read-author"></strong></span>
+                    <span id="read-date"></span>
+                </div>
+
+                <h3 id="read-title" class="mb-5 font-serif text-2xl font-bold text-burgundy sm:text-3xl"></h3>
+
+                <div id="read-body" class="whitespace-pre-wrap font-serif text-base leading-8 text-midnight sm:text-lg"></div>
+
+                <div class="mt-10 border-t border-burgundy/15 pt-6 text-right">
+                    <p class="font-hand text-3xl text-burgundy">Con cariño, tu yo del 2026</p>
+                </div>
+            </article>
+
+            <div class="mt-6 text-center">
+                <button id="btn-back-to-envelope" type="button"
+                    class="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-midnight-light/80 px-6 py-2.5 text-xs font-medium text-gold-soft transition hover:border-gold hover:text-cream">
+                    <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
+                    <span>Volver al sobre</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página + Interruptor de Modo Prueba -->
+    <footer class="relative z-10 mt-12 border-t border-gold/15 py-6 text-center text-xs text-cream/55">
+        <p>Cápsula del Tiempo - Nochebuena (2026 → 2027)</p>
+    </footer>
+
+    <!-- Interruptor flotante discreto de Modo Prueba (esquina inferior derecha) -->
+    <div class="fixed bottom-4 right-4 z-50">
+        <label class="flex cursor-pointer items-center gap-2.5 rounded-full border border-gold/35 bg-midnight/90 px-4 py-2 text-[11px] font-medium text-gold-soft shadow-2xl backdrop-blur-md transition hover:border-gold">
+            <input id="toggle-simulate" type="checkbox" class="h-3.5 w-3.5 accent-gold">
+            <span>Modo Prueba: Simular 24 Dic 2027 (18:00)</span>
+        </label>
+    </div>
+
+    <!-- Lógica de aplicación con Firebase (Auth + Firestore) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signInWithPopup,
+            GoogleAuthProvider,
+            updateProfile,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ============================================================
+        // CONFIGURACIÓN DE FIREBASE
+        // En el entorno colaborativo usa __firebase_config automáticamente.
+        // Si lo usas en tu propio proyecto, reemplaza los valores de respaldo.
+        // ============================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAylUTF9QXLbxmYZZOkr6lBatfl3ONwdd4",
+            authDomain: "capsula-nochebuena.firebaseapp.com",
+            projectId: "capsula-nochebuena",
+            storageBucket: "capsula-nochebuena.firebasestorage.app",
+            messagingSenderId: "928888680190",
+            appId: "1:928888680190:web:68eb96b97bce127b7abfaf",
+            measurementId: "G-7GEZ841R1Y"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        // Fecha objetivo de apertura: 24 de diciembre de 2027 a las 18:00:00 (hora local)
+        const TARGET_DATE = new Date('2027-12-24T18:00:00');
+
+        // Estado en memoria
+        let authMode = 'login'; // 'login' | 'register'
+        let currentUser = null;
+        let currentProfile = null;
+        let currentLetter = null;
+        let simulateUnlocked = false;
+        let countdownTimer = null;
+
+        // Referencias a vistas
+        const views = {
+            loading: document.getElementById('view-loading'),
+            auth: document.getElementById('view-auth'),
+            editor: document.getElementById('view-editor'),
+            capsule: document.getElementById('view-capsule'),
+            read: document.getElementById('view-read')
+        };
+
+        const showView = (name) => {
+            Object.entries(views).forEach(([key, el]) => {
+                if (el) el.classList.toggle('hidden', key !== name);
+            });
+            lucide.createIcons();
+        };
+
+        const showToast = (message, type = 'gold') => {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colorClass = type === 'error'
+                ? 'border-red-400/50 bg-[#4a1218] text-red-100'
+                : 'border-gold/50 bg-midnight-light text-cream';
+
+            toast.className = `toast max-w-xs rounded-xl border px-4 py-3 text-xs font-medium shadow-2xl backdrop-blur-md ${colorClass}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.35s ease';
+                setTimeout(() => toast.remove(), 350);
+            }, 3500);
+        };
+
+        const isUnlocked = () => simulateUnlocked || Date.now() >= TARGET_DATE.getTime();
+
+        // Actualizar UI del estado del sobre y contador
+        const updateCapsuleUI = () => {
+            const unlocked = isUnlocked();
+            const badge = document.getElementById('capsule-badge');
+            const heading = document.getElementById('capsule-heading');
+            const subtext = document.getElementById('capsule-subtext');
+            const sealBtn = document.getElementById('wax-seal-btn');
+            const openBtn = document.getElementById('btn-open-letter');
+            const hint = document.getElementById('envelope-hint');
+            const cdGrid = document.getElementById('countdown-grid');
+
+            if (unlocked) {
+                badge.innerHTML = '<i data-lucide="unlock" class="h-3.5 w-3.5"></i> ¡Es momento de abrirla!';
+                heading.textContent = 'Tu cápsula de 2026 se ha desbloqueado';
+                subtext.textContent = 'Ya es 24 de diciembre de 2027 (o posterior). Haz clic en el sello dorado para romperlo y leer tu carta.';
+                sealBtn.classList.add('unlocked');
+                openBtn.classList.remove('hidden');
+                hint.textContent = 'Toca el sello de lacre dorado o el botón de abajo.';
+                cdGrid.classList.add('opacity-60');
+                document.getElementById('cd-days').textContent = '000';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+            } else {
+                badge.innerHTML = '<i data-lucide="lock" class="h-3.5 w-3.5"></i> Cápsula Sellada';
+                heading.textContent = 'Tu carta está a salvo';
+                subtext.textContent = 'Redactada en 2026 · Podrás romper el sello de lacre el 24 de diciembre de 2027 a las 18:00 hrs.';
+                sealBtn.classList.remove('unlocked', 'broken');
+                document.getElementById('envelope-container').classList.remove('opened');
+                openBtn.classList.add('hidden');
+                hint.textContent = 'El sello de lacre permanecerá cerrado hasta la hora indicada.';
+                cdGrid.classList.remove('opacity-60');
+            }
+            lucide.createIcons();
+        };
+
+        const startCountdown = () => {
+            if (countdownTimer) clearInterval(countdownTimer);
+
+            const tick = () => {
+                if (isUnlocked()) {
+                    updateCapsuleUI();
+                    return;
+                }
+                const diff = TARGET_DATE.getTime() - Date.now();
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            };
+
+            tick();
+            countdownTimer = setInterval(tick, 1000);
+        };
+
+        // Cargar perfil y carta desde Firestore
+        const loadUserData = async (user) => {
+            try {
+                const profileRef = doc(db, 'users', user.uid);
+                const profileSnap = await getDoc(profileRef);
+                currentProfile = profileSnap.exists() ? profileSnap.data() : {
+                    name: user.displayName || 'Viajero del Tiempo',
+                    username: '@' + (user.email ? user.email.split('@')[0] : 'usuario'),
+                    email: user.email || ''
+                };
+
+                document.getElementById('nav-user-name').textContent = currentProfile.name || currentProfile.fullName || 'Viajero del Tiempo';
+                document.getElementById('nav-user-handle').textContent = currentProfile.username;
+                document.getElementById('envelope-to').textContent = currentProfile.name || currentProfile.fullName || 'Viajero del Tiempo';
+                document.getElementById('user-bar').classList.remove('hidden');
+
+                const letterRef = doc(db, 'users', user.uid, 'letters', 'nochebuena_2026_2027');
+                const letterSnap = await getDoc(letterRef);
+
+                if (letterSnap.exists()) {
+                    currentLetter = letterSnap.data();
+                    showView('capsule');
+                    updateCapsuleUI();
+                    startCountdown();
+                } else {
+                    currentLetter = null;
+                    showView('editor');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('No se pudieron cargar tus datos de Firebase. Revisa tus reglas de Firestore.', 'error');
+                showView('editor');
+            }
+        };
+
+        // Escuchar estado de autenticación
+        onAuthStateChanged(auth, async (user) => {
+            currentUser = user;
+            if (user) {
+                await loadUserData(user);
+            } else {
+                if (countdownTimer) clearInterval(countdownTimer);
+                document.getElementById('user-bar').classList.add('hidden');
+                showView('auth');
+            }
+        });
+
+        // Cambiar entre pestañas Iniciar Sesión / Crear Cuenta
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const registerFields = document.getElementById('register-fields');
+        const authSubmitBtn = document.getElementById('btn-auth-submit');
+
+        const setAuthMode = (mode) => {
+            authMode = mode;
+            const isReg = mode === 'register';
+            registerFields.classList.toggle('hidden', !isReg);
+            document.getElementById('input-fullname').required = isReg;
+            document.getElementById('input-username').required = isReg;
+
+            tabLogin.className = isReg
+                ? 'rounded-lg py-2 text-sm font-medium text-cream/70 transition hover:text-cream'
+                : 'rounded-lg bg-burgundy py-2 text-sm font-medium text-cream shadow transition';
+            tabRegister.className = isReg
+                ? 'rounded-lg bg-burgundy py-2 text-sm font-medium text-cream shadow transition'
+                : 'rounded-lg py-2 text-sm font-medium text-cream/70 transition hover:text-cream';
+            authSubmitBtn.textContent = isReg ? 'Crear cuenta y continuar' : 'Entrar a mi Cápsula';
+        };
+
+        tabLogin.addEventListener('click', () => setAuthMode('login'));
+        tabRegister.addEventListener('click', () => setAuthMode('register'));
+
+        // Enviar formulario de autenticación
+        document.getElementById('auth-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('input-email').value.trim();
+            const password = document.getElementById('input-password').value;
+
+            authSubmitBtn.disabled = true;
+            try {
+                if (authMode === 'register') {
+                    const fullName = document.getElementById('input-fullname').value.trim();
+                    let username = document.getElementById('input-username').value.trim();
+                    if (!username.startsWith('@')) username = '@' + username;
+
+                    const cred = await createUserWithEmailAndPassword(auth, email, password);
+                    await updateProfile(cred.user, { displayName: fullName });
+
+                    const profileRef = doc(db, 'users', cred.user.uid);
+                    await setDoc(profileRef, {
+                        name: fullName,
+                        username,
+                        email,
+                        createdAt: new Date().toISOString()
+                    });
+                    showToast('¡Cuenta creada! Ahora redacta tu carta de 2026.');
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    showToast('¡Bienvenido de nuevo a tu cápsula!');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Error: ' + (err.message || 'Verifica tus datos.'), 'error');
+            } finally {
+                authSubmitBtn.disabled = false;
+            }
+        });
+
+        // Iniciar sesión con Google
+        document.getElementById('btn-google-signin').addEventListener('click', async () => {
+            try {
+                const cred = await signInWithPopup(auth, googleProvider);
+                const profileRef = doc(db, 'users', cred.user.uid);
+                const snap = await getDoc(profileRef);
+                if (!snap.exists()) {
+                    await setDoc(profileRef, {
+                        name: cred.user.displayName || 'Viajero del Tiempo',
+                        username: '@' + (cred.user.email ? cred.user.email.split('@')[0] : 'google'),
+                        email: cred.user.email || '',
+                        createdAt: new Date().toISOString()
+                    });
+                }
+                showToast('Sesión iniciada con Google.');
+            } catch (err) {
+                console.error(err);
+                showToast('No se pudo iniciar con Google. Revisa que esté habilitado en Firebase.', 'error');
+            }
+        });
+
+        // Cerrar sesión
+        document.getElementById('btn-logout').addEventListener('click', async () => {
+            await signOut(auth);
+            showToast('Sesión cerrada correctamente.');
+        });
+
+        // Guardar y sellar carta en Firestore
+        document.getElementById('letter-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const title = document.getElementById('letter-title').value.trim();
+            const body = document.getElementById('letter-body').value.trim();
+            const btn = document.getElementById('btn-seal-letter');
+
+            btn.disabled = true;
+            try {
+                const letterData = {
+                    title,
+                    letterContent: body,
+                    body,
+                    authorName: currentProfile?.name || currentProfile?.fullName || currentUser.displayName || 'Yo',
+                    writtenYear: 2026,
+                    sealedAt: new Date().toISOString(),
+                    createdAt: new Date().toISOString(),
+                    unlockDate: "2027-12-24T18:00:00"
+                };
+
+                const letterRef = doc(db, 'users', currentUser.uid, 'letters', 'nochebuena_2026_2027');
+                await setDoc(letterRef, letterData);
+                currentLetter = letterData;
+
+                showToast('¡Tu carta de 2026 ha sido sellada hasta Nochebuena de 2027!');
+                showView('capsule');
+                updateCapsuleUI();
+                startCountdown();
+            } catch (err) {
+                console.error(err);
+                showToast('No se pudo guardar tu carta en Firestore.', 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // Abrir el sobre y romper el sello
+        const openEnvelope = () => {
+            if (!isUnlocked()) {
+                showToast('Tu carta aún está sellada hasta el 24 de diciembre de 2027 a las 6:00 PM.');
+                return;
+            }
+            if (!currentLetter) return;
+
+            const sealBtn = document.getElementById('wax-seal-btn');
+            const envelope = document.getElementById('envelope-container');
+
+            sealBtn.classList.add('broken');
+            envelope.classList.add('opened');
+
+            setTimeout(() => {
+                document.getElementById('read-author').textContent = currentLetter.authorName;
+                const writtenDate = new Date(currentLetter.sealedAt || currentLetter.createdAt);
+                document.getElementById('read-date').textContent =
+                    'Escrita el ' + writtenDate.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
+                document.getElementById('read-title').textContent = currentLetter.title;
+                document.getElementById('read-body').textContent = currentLetter.letterContent || currentLetter.body;
+                showView('read');
+            }, 950);
+        };
+
+        document.getElementById('wax-seal-btn').addEventListener('click', openEnvelope);
+        document.getElementById('btn-open-letter').addEventListener('click', openEnvelope);
+
+        // Volver al sobre desde la lectura
+        document.getElementById('btn-back-to-envelope').addEventListener('click', () => {
+            document.getElementById('wax-seal-btn').classList.remove('broken');
+            document.getElementById('envelope-container').classList.remove('opened');
+            showView('capsule');
+            updateCapsuleUI();
+        });
+
+        // Interruptor de Modo Prueba (simular 24 Dic 2027 18:00 hrs)
+        document.getElementById('toggle-simulate').addEventListener('change', (e) => {
+            simulateUnlocked = e.target.checked;
+            if (!views.capsule.classList.contains('hidden')) {
+                updateCapsuleUI();
+            }
+            showToast(simulateUnlocked
+                ? 'Modo Prueba activado: simulando 24 Dic 2027 · 18:00 hrs.'
+                : 'Modo Prueba desactivado: regresaste a la fecha real.');
+        });
+
+        // Inicializar iconos
+        lucide.createIcons();
+    </script>
+</body>
+</html>
